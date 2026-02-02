@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pretty Smile 💙</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  background: black;
+}
+
+/* SKY */
+#sky {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#87ceeb, #ffe9c6);
+  transition: background 8s;
+  overflow: hidden;
+}
+
+/* STARS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+}
+
+/* SUN & MOON */
+#sun, #moon {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+}
+#sun {
+  background: gold;
+  box-shadow: 0 0 50px gold;
+}
+#moon {
+  display: none;
+  background: #eee;
+  box-shadow: 0 0 40px white;
+}
+
+/* OCEAN */
+#ocean {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(to bottom, #0a5c7d, #001f3f);
+  overflow: hidden;
+}
+
+/* WAVES */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 70px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 100%;
+  animation: waveMove 14s linear infinite;
+}
+
+.wave:nth-child(1) { top: 30px; animation-duration: 16s; }
+.wave:nth-child(2) { top: 80px; animation-duration: 20s; }
+.wave:nth-child(3) { top: 140px; animation-duration: 24s; }
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* CONTENT */
+#content {
+  position: absolute;
+  width: 100%;
+  top: 32%;
+  text-align: center;
+  color: white;
+  z-index: 5;
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 30px;
+  margin: 12px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#no {
+  position: absolute;
+}
+
+.hidden { display: none; }
+
+/* HEART */
+#heart {
+  font-size: 90px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* BUTTERFLIES */
+.butterfly {
+  position: absolute;
+  font-size: 28px;
+  animation: flutter 5s ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky">
+  <div id="sun"></div>
+  <div id="moon"></div>
+</div>
+
+<div id="ocean">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<div id="content">
+  <div id="intro">
+    <button onclick="start()">Elna 😪 let me speak</button>
+  </div>
+
+  <div id="message" class="hidden">
+    <p>
+      Elna, loving you feels like standing by the ocean at dusk.<br>
+      Calm, deep, endless — and quietly powerful.<br>
+      You age love gently, like the finest wine.
+    </p>
+
+    <h2>Will you be my Valentine?</h2>
+
+    <button id="yes">Yes 💙</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <div id="heart">❤️</div>
+    <h1>Elna</h1>
+    <p id="wineText"></p>
+  </div>
+</div>
+
+<audio id="music" src="elle.mp3.mp3" loop></audio>
+
+<script>
+const music = document.getElementById("music");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+/* STARS */
+for (let i = 0; i < 180; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 60 + "%";
+  document.getElementById("sky").appendChild(s);
+}
+
+function start() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("message").classList.remove("hidden");
+  music.volume = 0.15;
+  music.play();
+}
+
+/* NO BUTTON RUNS */
+noBtn.onmouseover = () => {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 60 + "%";
+};
+
+/* YES CLICK */
+yesBtn.onclick = () => {
+  document.getElementById("message").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  music.volume = 0.6;
+  butterflies();
+  sunsetToNight();
+  wineLoop();
+};
+
+/* BUTTERFLIES */
+function butterflies() {
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement("div");
+    f.className = "butterfly";
+    f.textContent = "🦋";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top = Math.random() * 50 + "vh";
+    document.body.appendChild(f);
+  }
+}
+
+/* SUNSET → NIGHT */
+function sunsetToNight() {
+  const sky = document.getElementById("sky");
+  sky.style.background = "linear-gradient(#ff9966,#2c3e50)";
+  setTimeout(() => {
+    sky.style.background = "linear-gradient(#020111,#000)";
+    document.getElementById("sun").style.display = "none";
+    document.getElementById("moon").style.display = "block";
+  }, 5000);
+}
+
+/* WINE TEXT LOOP */
+const lines = [
+  "Elna, you are a rare wine — slow, deep, and impossibly smooth.",
+  "Time only makes you richer, softer, and more intoxicating.",
+  "Every moment with you lingers like the perfect finish.",
+  "You are patience, warmth, and quiet fire all at once.",
+  "Loving you feels like savoring a vintage meant only for me."
+];
+
+let i = 0;
+function wineLoop() {
+  setInterval(() => {
+    document.getElementById("wineText").textContent =
+      lines[i % lines.length];
+    i++;
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
